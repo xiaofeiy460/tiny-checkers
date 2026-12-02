@@ -52,9 +52,9 @@ def A(b,m,s):
 def E(b):
  t=0;n=0
  for i,p in enumerate(b):
-  if p==1:t+=100+PM[i];n+=1
+  if p==1:t+=100+PM[i]+(8 if i<4 else 0);n+=1
   elif p==2:t+=175+PK[i];n+=1
-  elif p==-1:t-=100+PM[31-i];n+=1
+  elif p==-1:t-=100+PM[31-i]+(8 if i>=28 else 0);n+=1
   elif p==-2:t-=175+PK[31-i];n+=1
  return t+t*(24-n)//40
 def S(b,s,dep,al,be,q,y):
@@ -89,7 +89,7 @@ def S(b,s,dep,al,be,q,y):
 def H(b,s,q):
  ms=g(b,s)
  if len(ms)==1:return ms,ms[0],None
- ms.sort(key=lambda m:(-len(m),-(PM[m[-1]]if b[m[0]]==s else PK[m[-1]])))
+ ms.sort(key=lambda m:(-len(m),-sum((100 if abs(b[J[(a,z)]])==1 else 175)for a,z in zip(m,m[1:])if abs((z>>2)-(a>>2))==2),-(PM[m[-1]]if b[m[0]]==s else PK[m[-1]])))
  N[0]=0;bt=ms[0];bv=None
  for dep in range(1,D+1):
   try:
